@@ -51,8 +51,26 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         </motion.div>
 
         {/* Bottom Footer */}
-        <div className="relative text-xs text-zinc-500">
-          grafene.in &middot; Single Sign-On
+        <div className="relative flex items-center justify-between text-xs text-zinc-500">
+          <span>grafene.in &middot; Single Sign-On</span>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://grafene.in/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-300 transition-colors"
+            >
+              Privacy
+            </a>
+            <a
+              href="https://grafene.in/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-300 transition-colors"
+            >
+              Terms
+            </a>
+          </div>
         </div>
       </div>
 

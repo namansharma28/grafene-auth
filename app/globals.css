@@ -22,6 +22,13 @@ body {
   min-height: 100vh;
 }
 
+.bg-grafene-grid {
+  background-image:
+    linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

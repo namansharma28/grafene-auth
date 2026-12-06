@@ -8,11 +8,13 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle, KeyRound, Loader2 } from "lucide-react";
+import { syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const ForgotPasswordForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialEmail = searchParams.get("email") || "";
+  const callbackUrl = syncAndGetCallbackUrl(searchParams, "");
 
   const [email, setEmail] = useState(initialEmail);
   const [isLoading, setIsLoading] = useState(false);
@@ -39,8 +41,9 @@ export const ForgotPasswordForm: React.FC = () => {
       }
 
       setSuccessMessage("Password reset instructions & OTP code have been sent to your email.");
+      const cbParam = callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : "";
       setTimeout(() => {
-        router.push(`/auth/verify-otp?email=${encodeURIComponent(email)}&type=password_reset`);
+        router.push(`/auth/verify-otp?email=${encodeURIComponent(email)}&type=password_reset${cbParam}`);
       }, 1500);
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Failed to send reset email. Please try again.");

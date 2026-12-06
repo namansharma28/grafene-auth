@@ -8,12 +8,14 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Eye, EyeOff, AlertTriangle, CheckCircle, ShieldCheck, Loader2 } from "lucide-react";
+import { syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const ResetPasswordForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || searchParams.get("otp") || "";
   const email = searchParams.get("email") || "";
+  const callbackUrl = syncAndGetCallbackUrl(searchParams, "");
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -53,8 +55,9 @@ export const ResetPasswordForm: React.FC = () => {
       }
 
       setSuccessMessage("Password reset successfully! Redirecting to sign in...");
+      const cbParam = callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : "";
       setTimeout(() => {
-        router.push("/auth/signin?verified=true");
+        router.push(`/auth/signin?verified=true${cbParam}`);
       }, 1500);
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Failed to reset password. Please try requesting a new code.");

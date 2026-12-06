@@ -10,18 +10,16 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Eye, EyeOff, AlertTriangle, CheckCircle, ArrowRight, Loader2 } from "lucide-react";
 import { DEFAULT_REDIRECT_URL } from "@/constants";
+import { extractRawCallbackUrl, navigateToCallbackUrl, syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const SignInForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { data: session, status } = useSession();
 
-  const rawCallback =
-    searchParams.get("callbackUrl") ||
-    searchParams.get("redirect_uri") ||
-    searchParams.get("redirect") ||
-    searchParams.get("ref");
-  const callbackUrl = rawCallback && rawCallback !== "/" ? rawCallback : DEFAULT_REDIRECT_URL;
+  const [callbackUrl, setCallbackUrl] = useState<string>(
+    () => extractRawCallbackUrl(searchParams) || DEFAULT_REDIRECT_URL
+  );
   const verifiedParam = searchParams.get("verified");
 
   const [isLoading, setIsLoading] = useState(false);
@@ -39,14 +37,13 @@ export const SignInForm: React.FC = () => {
   });
 
   useEffect(() => {
+    const resolved = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
+    setCallbackUrl(resolved);
+
     if (status === "authenticated" && session) {
-      if (callbackUrl.startsWith("http://") || callbackUrl.startsWith("https://")) {
-        window.location.href = callbackUrl;
-      } else {
-        router.push(callbackUrl);
-      }
+      navigateToCallbackUrl(resolved, router.push);
     }
-  }, [status, session, callbackUrl, router]);
+  }, [status, session, searchParams, router]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
@@ -63,11 +60,13 @@ export const SignInForm: React.FC = () => {
     setErrorMessage(null);
     setGoogleWarning(false);
 
+    const targetCallback = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
+
     try {
       const result = await signIn("credentials", {
         email: formData.email,
         password: formData.password,
-        callbackUrl,
+        callbackUrl: targetCallback,
         redirect: false,
       });
 
@@ -76,7 +75,7 @@ export const SignInForm: React.FC = () => {
           setErrorMessage("Email verification required before signing in.");
           setTimeout(() => {
             router.push(
-              `/auth/verify-otp?email=${encodeURIComponent(formData.email)}&type=email_verification`
+              `/auth/verify-otp?email=${encodeURIComponent(formData.email)}&type=email_verification&callbackUrl=${encodeURIComponent(targetCallback)}`
             );
           }, 1500);
         } else if (result.error.includes("GOOGLE_ACCOUNT_EXISTS")) {
@@ -88,11 +87,7 @@ export const SignInForm: React.FC = () => {
       } else if (result?.ok) {
         setSuccessMessage("Welcome back! Redirecting...");
         setTimeout(() => {
-          if (callbackUrl.startsWith("http://") || callbackUrl.startsWith("https://")) {
-            window.location.href = callbackUrl;
-          } else {
-            router.push(callbackUrl);
-          }
+          navigateToCallbackUrl(targetCallback, router.push);
         }, 800);
       }
     } catch (error) {
@@ -106,8 +101,10 @@ export const SignInForm: React.FC = () => {
     setIsGoogleLoading(true);
     setErrorMessage(null);
 
+    const targetCallback = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
+
     try {
-      await signIn("google", { callbackUrl });
+      await signIn("google", { callbackUrl: targetCallback });
     } catch (error) {
       setErrorMessage("Failed to initiate Google sign-in. Please try again.");
       setIsGoogleLoading(false);

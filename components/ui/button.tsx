@@ -10,7 +10,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", disabled, children, ...props }, ref) => {
     const baseStyles =
       // Grafene-portfolio submit-btn style: rounded-full, Poppins, solid fill on primary
-      "inline-flex items-center justify-center font-semibold transition-colors duration-150 " +
+      "inline-flex items-center justify-center font-semibold transition-all duration-200 active:scale-[0.98] " +
       "focus:outline-none disabled:opacity-50 disabled:pointer-events-none " +
       "rounded-full cursor-pointer font-[var(--font-poppins)] w-full";
 

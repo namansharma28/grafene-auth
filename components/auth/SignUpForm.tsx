@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
@@ -10,16 +10,18 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Eye, EyeOff, AlertTriangle, Loader2 } from "lucide-react";
 import { DEFAULT_REDIRECT_URL } from "@/constants";
+import { extractRawCallbackUrl, syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const SignUpForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const rawCallback =
-    searchParams.get("callbackUrl") ||
-    searchParams.get("redirect_uri") ||
-    searchParams.get("redirect") ||
-    searchParams.get("ref");
-  const callbackUrl = rawCallback && rawCallback !== "/" ? rawCallback : DEFAULT_REDIRECT_URL;
+  const [callbackUrl, setCallbackUrl] = useState<string>(
+    () => extractRawCallbackUrl(searchParams) || DEFAULT_REDIRECT_URL
+  );
+
+  useEffect(() => {
+    setCallbackUrl(syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL));
+  }, [searchParams]);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
@@ -75,8 +77,9 @@ export const SignUpForm: React.FC = () => {
         throw new Error(data.error || "Registration failed");
       }
 
+      const targetCallback = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
       router.push(
-        `/auth/verify-otp?email=${encodeURIComponent(formData.email)}&type=email_verification&callbackUrl=${encodeURIComponent(callbackUrl)}`
+        `/auth/verify-otp?email=${encodeURIComponent(formData.email)}&type=email_verification&callbackUrl=${encodeURIComponent(targetCallback)}`
       );
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
@@ -89,8 +92,10 @@ export const SignUpForm: React.FC = () => {
     setIsGoogleLoading(true);
     setErrorMessage(null);
 
+    const targetCallback = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
+
     try {
-      await signIn("google", { callbackUrl });
+      await signIn("google", { callbackUrl: targetCallback });
     } catch (error) {
       setErrorMessage("Failed to initiate Google sign-up.");
       setIsGoogleLoading(false);

@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 
 interface GrafeneLogoProps {
   size?: "sm" | "md" | "lg";
@@ -14,9 +13,10 @@ export const GrafeneLogo: React.FC<GrafeneLogoProps> = ({ size = "md", showText 
   };
 
   const { width, height } = dimensions[size];
+  const mainSiteUrl = process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://grafene.in";
 
   return (
-    <Link href="/" className="inline-flex items-center gap-2 group transition-transform duration-200 hover:scale-105">
+    <a href={mainSiteUrl} className="inline-flex items-center gap-2 group transition-transform duration-200 hover:scale-105">
       <svg
         width={width}
         height={height}
@@ -44,6 +44,6 @@ export const GrafeneLogo: React.FC<GrafeneLogoProps> = ({ size = "md", showText 
           />
         )}
       </svg>
-    </Link>
+    </a>
   );
 };

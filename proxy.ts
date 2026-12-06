@@ -10,11 +10,8 @@ export function proxy(request: NextRequest) {
     searchParams.get("redirect") ||
     searchParams.get("ref");
 
-  // Direct visits to signin.grafene.in without a reference callback target get redirected to main site
-  if (
-    (pathname === "/" || pathname === "/auth/signin" || pathname === "/auth/signup") &&
-    !callbackUrl
-  ) {
+  // Direct visits to signin.grafene.in root without a reference callback target get redirected to main site
+  if (pathname === "/" && !callbackUrl) {
     const mainSiteUrl = process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://grafene.in";
     return NextResponse.redirect(mainSiteUrl, 307);
   }

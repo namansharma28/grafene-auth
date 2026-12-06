@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, CheckCircle, RefreshCw, Loader2, Mail } from "lucide-react";
 import Link from "next/link";
+import { syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const VerifyOtpForm: React.FC = () => {
   const router = useRouter();
@@ -13,12 +14,7 @@ export const VerifyOtpForm: React.FC = () => {
   const email = searchParams.get("email") || "";
   const type = searchParams.get("type") || "email_verification";
 
-  const rawCallback =
-    searchParams.get("callbackUrl") ||
-    searchParams.get("redirect_uri") ||
-    searchParams.get("redirect") ||
-    searchParams.get("ref");
-  const callbackUrl = rawCallback && rawCallback !== "/" ? rawCallback : "";
+  const callbackUrl = syncAndGetCallbackUrl(searchParams, "");
 
   const [otp, setOtp] = useState<string[]>(Array(6).fill(""));
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);

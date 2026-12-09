@@ -58,20 +58,17 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
               Unified Identity for<br />
               <span className="text-[#FF4B33]">Grafene</span> Applications
             </h1>
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              One account connects you to Gravitas, Teamlane, and all Grafene ecosystem applications.
-            </p>
           </motion.div>
 
           {/* Bottom Footer */}
-          <div className="relative flex items-center justify-between text-xs text-zinc-500">
+          <div className="relative flex items-center justify-between text-xs text-zinc-300">
             <span>grafene.in &middot; Single Sign-On</span>
             <div className="flex items-center gap-4">
               <a
                 href="https://grafene.in/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-zinc-300 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Privacy
               </a>
@@ -79,7 +76,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
                 href="https://grafene.in/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-zinc-300 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Terms
               </a>
@@ -101,9 +98,9 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
             className="w-full max-w-md"
           >
             {/* Auth Card Container - Black background with rounded corners */}
-            <div className="relative bg-[#09090b]/95 backdrop-blur-xl border border-zinc-800/60 rounded-3xl shadow-2xl p-8 sm:p-10 lg:p-12 w-full">
+            <div className="relative bg-[#09090b]/80 backdrop-blur-xl border border-zinc-800/60 rounded-xl shadow-2xl p-8 sm:p-10 lg:p-12 w-full">
               {/* Subtle accent glow at top */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#FF4B33]/60 to-transparent rounded-b-full blur-sm" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#FF4B33]/60 to-transparent rounded-b-xl blur-sm" />
               {children}
             </div>
           </motion.div>

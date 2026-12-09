@@ -10,17 +10,15 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Eye, EyeOff, AlertTriangle, CheckCircle, ArrowRight, Loader2 } from "lucide-react";
 import { DEFAULT_REDIRECT_URL } from "@/constants";
-import { extractRawCallbackUrl, navigateToCallbackUrl, syncAndGetCallbackUrl } from "@/lib/callback-url";
+import { navigateToCallbackUrl, syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const SignInForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { data: session, status } = useSession();
 
-  const [callbackUrl, setCallbackUrl] = useState<string>(
-    () => extractRawCallbackUrl(searchParams) || DEFAULT_REDIRECT_URL
-  );
   const verifiedParam = searchParams.get("verified");
+  const callbackUrl = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
@@ -37,10 +35,8 @@ export const SignInForm: React.FC = () => {
   });
 
   useEffect(() => {
-    const resolved = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
-    setCallbackUrl(resolved);
-
     if (status === "authenticated" && session) {
+      const resolved = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
       navigateToCallbackUrl(resolved, router.push);
     }
   }, [status, session, searchParams, router]);
@@ -167,13 +163,6 @@ export const SignInForm: React.FC = () => {
           )}
           <span>Continue with Google</span>
         </Button>
-
-        <div className="relative my-4 flex items-center justify-center">
-          <div className="border-t border-zinc-800 w-full" />
-          <span className="bg-[#09090b] px-3 text-xs uppercase tracking-widest text-zinc-500 font-semibold absolute">
-            Or continue with
-          </span>
-        </div>
 
         {/* Credentials Form */}
         <form onSubmit={handleEmailSignIn} className="space-y-4">

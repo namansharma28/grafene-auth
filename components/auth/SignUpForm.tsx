@@ -10,18 +10,12 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Eye, EyeOff, AlertTriangle, Loader2 } from "lucide-react";
 import { DEFAULT_REDIRECT_URL } from "@/constants";
-import { extractRawCallbackUrl, syncAndGetCallbackUrl } from "@/lib/callback-url";
+import { syncAndGetCallbackUrl } from "@/lib/callback-url";
 
 export const SignUpForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [callbackUrl, setCallbackUrl] = useState<string>(
-    () => extractRawCallbackUrl(searchParams) || DEFAULT_REDIRECT_URL
-  );
-
-  useEffect(() => {
-    setCallbackUrl(syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL));
-  }, [searchParams]);
+  const callbackUrl = syncAndGetCallbackUrl(searchParams, DEFAULT_REDIRECT_URL);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
@@ -150,13 +144,6 @@ export const SignUpForm: React.FC = () => {
           )}
           <span>Sign up with Google</span>
         </Button>
-
-        <div className="relative my-4 flex items-center justify-center">
-          <div className="border-t border-zinc-800 w-full" />
-          <span className="bg-[#09090b] px-3 text-xs uppercase tracking-widest text-zinc-500 font-semibold absolute">
-            Or continue with
-          </span>
-        </div>
 
         <form onSubmit={handleRegister} className="space-y-3">
           <div className="space-y-1.5">

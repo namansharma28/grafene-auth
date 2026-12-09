@@ -98,7 +98,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
             className="w-full max-w-md"
           >
             {/* Auth Card Container - Black background with rounded corners */}
-            <div className="relative bg-[#09090b]/80 backdrop-blur-xl border border-zinc-800/60 rounded-xl shadow-2xl p-8 sm:p-10 lg:p-12 w-full">
+            <div className="relative bg-[#09090b]/65 backdrop-blur-xl border border-zinc-800/60 rounded-xl shadow-2xl p-8 sm:p-10 lg:p-12 w-full">
               {/* Subtle accent glow at top */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#FF4B33]/60 to-transparent rounded-b-xl blur-sm" />
               {children}

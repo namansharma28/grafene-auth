@@ -164,6 +164,13 @@ export const SignInForm: React.FC = () => {
           <span>Continue with Google</span>
         </Button>
 
+        <div className="relative my-4 flex items-center justify-center">
+          <div className="border-t border-zinc-800 w-full" />
+          <span className="bg-[#09090b] px-3 text-xs uppercase tracking-widest text-zinc-500 font-semibold absolute">
+            Or continue with
+          </span>
+        </div>
+
         {/* Credentials Form */}
         <form onSubmit={handleEmailSignIn} className="space-y-4">
           <div className="space-y-1.5">

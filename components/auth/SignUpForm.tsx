@@ -145,6 +145,13 @@ export const SignUpForm: React.FC = () => {
           <span>Sign up with Google</span>
         </Button>
 
+        <div className="relative my-4 flex items-center justify-center">
+          <div className="border-t border-zinc-800 w-full" />
+          <span className="bg-[#09090b] px-3 text-xs uppercase tracking-widest text-zinc-500 font-semibold absolute">
+            Or continue with
+          </span>
+        </div>
+
         <form onSubmit={handleRegister} className="space-y-3">
           <div className="space-y-1.5">
             <Label htmlFor="name">Full Name</Label>

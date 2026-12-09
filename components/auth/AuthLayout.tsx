@@ -28,7 +28,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
 
       <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 relative">
         {/* Left Side Hero Panel */}
-        <div className="hidden lg:flex lg:col-span-5 xl:col-span-5 flex-col justify-between p-12 relative text-white overflow-hidden border-r border-zinc-800/60">
+        <div className="hidden lg:flex lg:col-span-5 xl:col-span-5 flex-col justify-between p-12 relative text-white overflow-hidden">
           <motion.div
             aria-hidden="true"
             animate={{ opacity: [0.3, 0.55, 0.3], scale: [1, 1.06, 1] }}

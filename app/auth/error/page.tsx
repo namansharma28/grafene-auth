@@ -17,11 +17,12 @@ function AuthErrorContent() {
       case "Configuration":
         return "There is a problem with the server configuration. Check if environment variables are set.";
       case "AccessDenied":
-        return "You do not have permission to sign in with this account.";
+        return "Google did not authorize this sign-in. If you cancelled the request, start again and approve access.";
       case "Verification":
         return "The verification link has expired or has already been used.";
-      case "OAuthSignin":
       case "OAuthCallback":
+        return "Google sign-in could not be completed. This can be temporary, so please try again. If it keeps happening, contact support.";
+      case "OAuthSignin":
       case "OAuthCreateAccount":
       case "EmailCreateAccount":
       case "Callback":

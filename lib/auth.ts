@@ -2,7 +2,7 @@ import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
-import clientPromise from "@/lib/mongodb";
+import { getMongoClient } from "@/lib/mongodb";
 import bcrypt from "bcryptjs";
 
 const ADMIN_EMAIL = "admin@gravitas.com";
@@ -36,7 +36,7 @@ export const authOptions: NextAuthOptions = {
             };
           }
 
-          const client = await clientPromise;
+          const client = await getMongoClient();
           const db = client.db("gravitas");
 
           const user = await db.collection("users").findOne({
@@ -85,7 +85,7 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   ],
-  adapter: MongoDBAdapter(clientPromise, {
+  adapter: MongoDBAdapter(getMongoClient, {
     databaseName: "gravitas",
     collections: {
       Users: "users",
@@ -124,7 +124,7 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider === "google") {
-        const client = await clientPromise;
+        const client = await getMongoClient();
         const db = client.db("gravitas");
 
         const existingUser = await db.collection("users").findOne({

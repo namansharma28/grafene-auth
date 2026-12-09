@@ -6,8 +6,8 @@ if (!process.env.MONGODB_URI) {
 
 const uri = process.env.MONGODB_URI;
 const options = {
-  maxPoolSize: 50,
-  minPoolSize: 5,
+  maxPoolSize: 10,
+  minPoolSize: 0,
   maxIdleTimeMS: 30000,
   serverSelectionTimeoutMS: 30000,
   socketTimeoutMS: 45000,
@@ -16,27 +16,38 @@ const options = {
   retryReads: true,
 };
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
-
 const globalWithMongo = global as typeof globalThis & {
   _mongoClientPromise?: Promise<MongoClient>;
   _mongoClient?: MongoClient;
 };
 
-if (!globalWithMongo._mongoClientPromise) {
-  client = new MongoClient(uri, options);
+export function getMongoClient(): Promise<MongoClient> {
+  if (globalWithMongo._mongoClientPromise) {
+    return globalWithMongo._mongoClientPromise;
+  }
+
+  const client = globalWithMongo._mongoClient ?? new MongoClient(uri, options);
   globalWithMongo._mongoClient = client;
-  globalWithMongo._mongoClientPromise = client.connect();
-  clientPromise = globalWithMongo._mongoClientPromise;
-} else {
-  client = globalWithMongo._mongoClient!;
-  clientPromise = globalWithMongo._mongoClientPromise;
+
+  const clientPromise = client
+    .connect()
+    .then(() => client)
+    .catch(async (error: unknown) => {
+      if (globalWithMongo._mongoClient === client) {
+        globalWithMongo._mongoClient = undefined;
+        globalWithMongo._mongoClientPromise = undefined;
+      }
+
+      console.error("MongoDB connection error:", error);
+      try {
+        await client.close();
+      } catch (closeError) {
+        console.error("MongoDB client cleanup error:", closeError);
+      }
+
+      throw error;
+    });
+
+  globalWithMongo._mongoClientPromise = clientPromise;
+  return clientPromise;
 }
-
-clientPromise.catch((err) => {
-  console.error("MongoDB connection error:", err);
-  globalWithMongo._mongoClientPromise = undefined;
-});
-
-export default clientPromise;

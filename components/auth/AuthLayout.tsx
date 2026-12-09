@@ -18,16 +18,12 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         className="absolute inset-0 -z-10"
         aria-hidden="true"
         style={{
-          backgroundImage: 'url("https://images.unsplash.com/photo-1551434678-e076c223a692?w=1920&q=80")',
+          backgroundImage: 'url("/background.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
         }}
       >
-        {/* Dark overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#09090b] via-[#09090b]/95 to-[#09090b]/90" />
-        {/* Subtle grid pattern overlay */}
-        <div className="bg-grafene-grid absolute inset-0 opacity-20 pointer-events-none" />
       </div>
 
       <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 relative">

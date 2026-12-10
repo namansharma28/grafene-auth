@@ -85,7 +85,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         </div>
 
         {/* Right Side Form Panel — wrapped in a modern card container */}
-        <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center items-center px-6 py-12 sm:px-12 lg:px-16 w-full relative">
+        <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center items-center px-4 sm:px-6 py-8 sm:py-12 lg:px-16 w-full relative">
           {/* Mobile Header Logo */}
           <div className="flex lg:hidden justify-center mb-10">
             <GrafeneLogo size="md" />
@@ -98,7 +98,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
             className="w-full max-w-md"
           >
             {/* Auth Card Container - Black background with rounded corners */}
-            <div className="relative bg-[#09090b]/65 backdrop-blur-xl border border-zinc-800/60 rounded-xl shadow-2xl p-8 sm:p-10 lg:p-12 w-full">
+            <div className="relative bg-[#09090b]/65 backdrop-blur-xl border border-zinc-800/60 rounded-xl shadow-2xl p-4 sm:p-6 lg:p-8 w-full">
               {/* Subtle accent glow at top */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#FF4B33]/60 to-transparent rounded-b-xl blur-sm" />
               {children}

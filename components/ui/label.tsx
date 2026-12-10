@@ -8,9 +8,10 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
     <label
       ref={ref}
       className={cn(
-        // Grafene-portfolio authsubtitle style: VT323 font, 1.6rem, white
-        "block text-2xl text-white select-none mb-1 leading-none",
+        // Grafene-portfolio authsubtitle style: VT323 font, responsive sizing
+        "block text-white select-none mb-1 leading-none",
         "font-[var(--font-vt323)] tracking-wide",
+        "text-base sm:text-lg md:text-xl lg:text-2xl",
         className
       )}
       {...props}

@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Eye, EyeOff, AlertTriangle, Loader2 } from "lucide-react";
+import { Eye, EyeOff, AlertTriangle, Loader2, ArrowRight, ChevronLeft } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { DEFAULT_REDIRECT_URL } from "@/constants";
 import { syncAndGetCallbackUrl } from "@/lib/callback-url";
 
@@ -21,6 +22,7 @@ export const SignUpForm: React.FC = () => {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [step, setStep] = useState<1 | 2>(1);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -35,6 +37,27 @@ export const SignUpForm: React.FC = () => {
       [e.target.name]: e.target.value,
     }));
     setErrorMessage(null);
+  };
+
+  const handleBack = () => {
+    setStep(1);
+  };
+
+  const handleNext = () => {
+    if (!formData.name.trim()) {
+      setErrorMessage("Please enter your full name.");
+      return;
+    }
+    if (!formData.email.trim()) {
+      setErrorMessage("Please enter your email address.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+    setErrorMessage(null);
+    setStep(2);
   };
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -99,7 +122,7 @@ export const SignUpForm: React.FC = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Create an Account</CardTitle>
+        <CardTitle className="text-2xl sm:text-3xl">Create an Account</CardTitle>
         <CardDescription>
           Enter your details to register your global Grafene account
         </CardDescription>
@@ -142,7 +165,8 @@ export const SignUpForm: React.FC = () => {
               />
             </svg>
           )}
-          <span>Sign up with Google</span>
+          <span className="hidden sm:inline">Sign up with Google</span>
+          <span className="sm:hidden">Google</span>
         </Button>
 
         <div className="relative my-4 flex items-center justify-center">
@@ -152,72 +176,120 @@ export const SignUpForm: React.FC = () => {
           </span>
         </div>
 
-        <form onSubmit={handleRegister} className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="name">Full Name</Label>
-            <Input
-              id="name"
-              name="name"
-              type="text"
-              placeholder="Alex Smith"
-              value={formData.name}
-              onChange={handleInputChange}
-              required
-            />
-          </div>
+        <AnimatePresence mode="wait">
+          {step === 1 && (
+            <motion.div
+              key="step-1"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <form onSubmit={(e) => { e.preventDefault(); handleNext(); }} className="space-y-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="name" className="text-base sm:text-2xl">Full Name</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Alex Smith"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    required
+                    autoComplete="name"
+                    autoFocus
+                  />
+                </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="alex@domain.com"
-              value={formData.email}
-              onChange={handleInputChange}
-              required
-            />
-          </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="email" className="text-base sm:text-2xl">Email</Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="alex@domain.com"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    autoComplete="email"
+                  />
+                </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="password">Password</Label>
-            <div className="relative">
-              <Input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="••••••••"
-                value={formData.password}
-                onChange={handleInputChange}
-                required
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
+                <Button type="submit" variant="primary" className="w-full mt-2 flex items-center justify-center gap-2" disabled={isLoading}>
+                  Continue
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </form>
+            </motion.div>
+          )}
 
-          <div className="space-y-1.5">
-            <Label htmlFor="confirmPassword">Confirm Password</Label>
-            <Input
-              id="confirmPassword"
-              name="confirmPassword"
-              type={showPassword ? "text" : "password"}
-              placeholder="••••••••"
-              value={formData.confirmPassword}
-              onChange={handleInputChange}
-              required
-            />
-          </div>
+          {step === 2 && (
+            <motion.div
+              key="step-2"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <form onSubmit={handleRegister} className="space-y-3">
+                <div className="flex items-center justify-between mb-4">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleBack}
+                    className="text-zinc-400 hover:text-white h-auto p-0 gap-1"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">Back</span>
+                  </Button>
+                  <span className="text-xs text-zinc-500">Step 2 of 2</span>
+                </div>
 
-          <Button type="submit" variant="primary" className="w-full mt-2" disabled={isLoading}>
-            {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Sign Up"}
-          </Button>
-        </form>
+                <div className="space-y-1.5">
+                  <Label htmlFor="password" className="text-base sm:text-2xl">Password</Label>
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="••••••••"
+                      value={formData.password}
+                      onChange={handleInputChange}
+                      required
+                      autoComplete="new-password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="confirmPassword" className="text-base sm:text-2xl">Confirm Password</Label>
+                  <Input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="••••••••"
+                    value={formData.confirmPassword}
+                    onChange={handleInputChange}
+                    required
+                    autoComplete="new-password"
+                  />
+                </div>
+
+                <Button type="submit" variant="primary" className="w-full mt-2" disabled={isLoading}>
+                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Create Account"}
+                </Button>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </CardContent>
 
       <CardFooter className="justify-center">

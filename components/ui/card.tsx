@@ -15,7 +15,7 @@ Card.displayName = "Card";
 
 export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col space-y-1 mb-8 text-center", className)} {...props} />
+    <div ref={ref} className={cn("flex flex-col space-y-1 mb-6 sm:mb-8 text-center", className)} {...props} />
   )
 );
 CardHeader.displayName = "CardHeader";
@@ -24,7 +24,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttribut
   ({ className, ...props }, ref) => (
     <h2
       ref={ref}
-      className={cn("text-3xl font-bold tracking-tight text-white font-[var(--font-poppins)]", className)}
+      className={cn("text-2xl sm:text-3xl font-bold tracking-tight text-white font-[var(--font-poppins)]", className)}
       {...props}
     />
   )

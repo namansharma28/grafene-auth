@@ -12,7 +12,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       // Grafene-portfolio submit-btn style: rounded-full, Poppins, solid fill on primary
       "inline-flex items-center justify-center font-semibold transition-all duration-200 active:scale-[0.98] " +
       "focus:outline-none disabled:opacity-50 disabled:pointer-events-none " +
-      "rounded-full cursor-pointer font-[var(--font-poppins)] w-full";
+      "rounded-full cursor-pointer font-[var(--font-poppins)]";
 
     const variants: Record<string, string> = {
       primary:
@@ -28,9 +28,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes: Record<string, string> = {
-      sm: "h-10 px-6 text-sm",
-      md: "h-12 px-7 text-base",
-      lg: "h-14 px-8 text-lg",
+      sm: "h-9 px-4 text-xs sm:text-sm",
+      md: "h-10 sm:h-11 px-5 sm:px-6 text-sm sm:text-base",
+      lg: "h-12 sm:h-13 px-6 sm:px-7 text-base sm:text-lg",
     };
 
     return (

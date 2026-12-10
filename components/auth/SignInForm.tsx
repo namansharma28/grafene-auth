@@ -161,7 +161,8 @@ export const SignInForm: React.FC = () => {
               />
             </svg>
           )}
-          <span>Continue with Google</span>
+          <span className="hidden sm:inline">Continue with Google</span>
+          <span className="sm:hidden">Google</span>
         </Button>
 
         <div className="relative my-4 flex items-center justify-center">
